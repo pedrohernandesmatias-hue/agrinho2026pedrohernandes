@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>TechCampo :: Drones Revolucionando o Agro Rural</title>
+    <!-- Google Fonts para tipografia moderna e limpa -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (Free CDN) para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafef7;
+            color: #1a2e1f;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* paleta que remete à terra + tecnologia */
+        :root {
+            --verde-profundo: #1e3a2f;
+            --verde-destaque: #2b7a4b;
+            --verde-claro: #e0f2e9;
+            --laranja-tec: #e67e22;
+            --cinza-suave: #f4f7f2;
+            --sombra-leve: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* cabeçalho / hero */
+        .hero {
+            background: linear-gradient(135deg, #0d2a1f 0%, #1b4d3a 100%);
+            color: white;
+            padding: 80px 0 90px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "✈️";
+            font-size: 280px;
+            opacity: 0.04;
+            position: absolute;
+            bottom: -50px;
+            right: -40px;
+            pointer-events: none;
+            transform: rotate(10deg);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 780px;
+        }
+
+        .hero-badge {
+            background: rgba(255,255,240,0.18);
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            backdrop-filter: blur(2px);
+            margin-bottom: 24px;
+            letter-spacing: 0.3px;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.7rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #f5b042;
+            border-bottom: 3px solid #f5b042;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.92;
+            max-width: 620px;
+            margin-bottom: 36px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #f5b042;
+            color: #1e3a2f;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary:hover {
+            background: #ffbc5e;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px -12px rgba(0,0,0,0.3);
+        }
+
+        .btn-outline {
+            border: 1.5px solid rgba(255,255,245,0.7);
+            color: white;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+
+        /* seções */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 16px;
+            color: #1a3b2c;
+        }
+
+        .section-sub {
+            color: #4b6b58;
+            max-width: 700px;
+            margin-bottom: 48px;
+            font-size: 1.1rem;
+        }
+
+        /* grade de cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .card-drone {
+            background: white;
+            border-radius: 28px;
+            padding: 32px 24px;
+            box-shadow: var(--sombra-leve);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #e6f0e9;
+        }
+
+        .card-drone:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 40px -20px rgba(0, 30, 0, 0.2);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: var(--verde-destaque);
+            margin-bottom: 20px;
+        }
+
+        .card-drone h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .card-drone p {
+            color: #2e4336;
+            margin-bottom: 20px;
+        }
+
+        .tag-tech {
+            background: var(--verde-claro);
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--verde-destaque);
+        }
+
+        /* seção de benefícios com ícones maiores */
+        .beneficios-bg {
+            background: var(--cinza-suave);
+            border-radius: 48px;
+            margin: 20px 0;
+        }
+
+        .flex-beneficios {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 32px;
+            padding: 30px 0;
+        }
+
+        .beneficio-item {
+            flex: 1 1 180px;
+            text-align: center;
+            background: white;
+            padding: 28px 12px;
+            border-radius: 36px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+            transition: all 0.2s;
+        }
+
+        .beneficio-item i {
+            font-size: 2.6rem;
+            color: var(--laranja-tec);
+            margin-bottom: 16px;
+        }
+
+        .beneficio-item h4 {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        /* estudo de caso / destaque */
+        .destaque-drones {
+            background: linear-gradient(110deg, #ffffff 0%, #f4fbf5 100%);
+            border-radius: 48px;
+            padding: 48px;
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            align-items: center;
+            box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.05);
+        }
+
+        .destaque-texto {
+            flex: 2;
+        }
+
+        .destaque-texto h3 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .destaque-texto .quote {
+            font-style: italic;
+            border-left: 5px solid var(--verde-destaque);
+            padding-left: 24px;
+            margin: 24px 0;
+            color: #2f5e45;
+            font-weight: 500;
+        }
+
+        .destaque-stats {
+            flex: 1;
+            background: #1e3a2f;
+            color: white;
+            border-radius: 32px;
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3.2rem;
+            font-weight: 800;
+            display: block;
+            line-height: 1;
+        }
+
+        /* tabela comparativa */
+        .tech-table {
+            width: 100%;
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            border-collapse: collapse;
+            box-shadow: var(--sombra-leve);
+        }
+
+        .tech-table th {
+            background-color: #e9f3ed;
+            padding: 18px 20px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .tech-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #e2eee7;
+            color: #1a3729;
+        }
+
+        .tech-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge-success {
+            background: #dff0e6;
+            color: #1b6e46;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        footer {
+            background: #0c241b;
+            color: #bfdbc9;
+            padding: 48px 0 32px;
+            margin-top: 40px;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 32px;
+        }
+
+        .footer-col p {
+            margin-top: 12px;
+            max-width: 280px;
+        }
+
+        .social-icons i {
+            font-size: 1.4rem;
+            margin-right: 20px;
+            color: #bfdbc9;
+            transition: color 0.2s;
+        }
+
+        .social-icons i:hover {
+            color: #f5b042;
+        }
+
+        @media (max-width: 760px) {
+            .container {
+                padding: 0 24px;
+            }
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .destaque-drones {
+                padding: 28px;
+            }
+        }
+
+        /* animações suaves */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-drone, .beneficio-item, .destaque-drones {
+            animation: fadeUp 0.5s ease forwards;
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="container hero-content">
+        <div class="hero-badge">
+            <i class="fas fa-microchip"></i> inovação agro 4.0
+        </div>
+        <h1>Tecnologia que voa: <span>Drones</span> transformando o campo</h1>
+        <p>Da pulverização de precisão ao mapeamento de safras, os drones estão revolucionando a agricultura familiar e o agronegócio — mais sustentabilidade, produtividade e dados em tempo real.</p>
+        <div class="btn-group">
+            <a href="#aplicacoes" class="btn btn-primary"><i class="fas fa-drone"></i> Explorar aplicações</a>
+            <a href="#beneficios" class="btn btn-outline"><i class="fas fa-chart-line"></i> Vantagens no campo</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Seção principais aplicações com drones -->
+    <section id="aplicacoes">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-map-marked-alt" style="margin-right: 12px; color: var(--verde-destaque);"></i> Drones em ação: o que já é realidade</h2>
+            <p class="section-sub">Do monitoramento de pastagens ao replantio inteligente, tecnologias embarcadas oferecem soluções antes inimagináveis para áreas rurais isoladas.</p>
+            <div class="grid-3">
+                <div class="card-drone">
+                    <div class="card-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Mapeamento & Topografia</h3>
+                    <p>Geração de mapas 3D, índices de vegetação (NDVI) e identificação de falhas no plantio com câmeras multiespectrais.</p>
+                    <span class="tag-tech"><i class="fas fa-satellite-dish"></i> precisão centimétrica</span>
+                </div>
+                <div class="card-drone">
+                    <div class="card-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Pulverização Localizada</h3>
+                    <p>Aplicação pontual de defensivos e fertilizantes, reduzindo desperdícios em até 40% e protegendo o solo e o lençol freático.</p>
+                    <span class="tag-tech"><i class="fas fa-cannabis"></i> agro sustentável</span>
+                </div>
+                <div class="card-drone">
+                    <div class="card-icon"><i class="fas fa-water"></i></div>
+                    <h3>Irrigação Inteligente</h3>
+                    <p>Sensores térmicos identificam estresse hídrico em tempo real, permitindo acionamento preciso da irrigação e economia hídrica.</p>
+                    <span class="tag-tech"><i class="fas fa-tint"></i> até 30% menos água</span>
+                </div>
+                <div class="card-drone">
+                    <div class="card-icon"><i class="fas fa-seedling"></i></div>
+                    <h3>Replantio Aéreo</h3>
+                    <p>Drones semeadores acessam áreas de difícil acesso, restaurando pastagens degradadas e aumentando a cobertura verde.</p>
+                    <span class="tag-tech">reflorestamento produtivo</span>
+                </div>
+                <div class="card-drone">
+                    <div class="card-icon"><i class="fas fa-cow"></i></div>
+                    <h3>Gestão de Rebanhos</h3>
+                    <p>Contagem automatizada de gado, detecção de animais doentes ou perdidos através de visão computacional e câmeras térmicas.</p>
+                    <span class="tag-tech">pecuária 4.0</span>
+                </div>
+                <div class="card-drone">
+                    <div class="card-icon"><i class="fas fa-charging-station"></i></div>
+                    <h3>Drones Autônomos</h3>
+                    <p>Estações de recarga com energia solar e algoritmos de planejamento de voo permitem operações remotas 24/7 no campo.</p>
+                    <span class="tag-tech">IoT + drones</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de benefícios em destaque -->
+    <section id="beneficios" class="beneficios-bg" style="background: transparent; padding: 40px 0;">
+        <div class="container">
+            <div style="background: var(--cinza-suave); border-radius: 48px; padding: 24px 0 40px;">
+                <h2 class="section-title" style="padding: 0 24px;">🌾 Por que adotar drones no agro rural?</h2>
+                <p class="section-sub" style="padding: 0 24px;">Produtores rurais de todo o mundo estão migrando para operações aéreas de baixo custo e alto retorno.</p>
+                <div class="flex-beneficios">
+                    <div class="beneficio-item"><i class="fas fa-chart-simple"></i><h4>+45% eficiência</h4><span style="font-size: 0.85rem;">em monitoramento de safras</span></div>
+                    <div class="beneficio-item"><i class="fas fa-dollar-sign"></i><h4>Redução de custos</h4><span>até 60% em insumos</span></div>
+                    <div class="beneficio-item"><i class="fas fa-globe-americas"></i><h4>Menor impacto</h4><span>evita compactação do solo</span></div>
+                    <div class="beneficio-item"><i class="fas fa-clock"></i><h4>Agilidade</h4><span>100 hectares em 1h</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- caso real / estatísticas e drone em números -->
+    <div class="container">
+        <div class="destaque-drones">
+            <div class="destaque-texto">
+                <h3>📡 Estudo real: Fazenda Santa Clara (GO)</h3>
+                <p>Com a implementação de drones agrícolas de pulverização e mapeamento NDVI, a propriedade de 1.200 hectares obteve um aumento de 23% na produtividade da soja e uma redução de 38% no uso de herbicidas.</p>
+                <div class="quote">
+                    <i class="fas fa-quote-left" style="margin-right: 8px; opacity: 0.6;"></i> Antes levávamos 12 dias para vistoriar toda a plantação, hoje com um único voo conseguimos relatórios de estresse hídrico e pragas.
+                </div>
+                <p><strong>— Eng. Agrônomo Carlos M.</strong>, gestor de precisão.</p>
+            </div>
+            <div class="destaque-stats">
+                <i class="fas fa-drone" style="font-size: 3rem; margin-bottom: 12px; display: block;"></i>
+                <span class="stat-number">+1.200</span>
+                <span>fazendas conectadas<br> no Brasil (2025)</span>
+                <hr style="margin: 20px 0; border-color: #568f73;">
+                <span class="stat-number">70%</span>
+                <span>dos agrônomos já usam<br>imagens de drones</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- tabela comparativa: métodos tradicionais x drones -->
+    <section style="padding-top: 40px;">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-chart-bar"></i> Comparativo: métodos tradicionais vs. drones</h2>
+            <p class="section-sub">A agricultura de precisão com drones elimina incertezas e entrega dados acionáveis.</p>
+            <table class="tech-table">
+                <thead>
+                    <tr><th>Atividade rural</th><th>Abordagem tradicional</th><th>Com drones / tecnologia</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Monitoramento de pragas</strong></td><td>Inspeção a pé ou trator, amostragem manual</td><td>Imagens multiespectrais + IA – detecção precoce</td></tr>
+                    <tr><td><strong>Levantamento topográfico</strong></td><td>Equipe de topografia, equipamentos pesados</td><td>Voo automatizado + ortomosaico 2h para 500 hectares</td></tr>
+                    <tr><td><strong>Aplicação de insumos</strong></td><td>Pulverizador terrestre (arrasto/autopropelido)</td><td>Drone pulverizador com taxa variável e redução de deriva</td></tr>
+                    <tr><td><strong>Custo operacional médio</strong></td><td>Alto consumo de combustível e mão de obra</td><td><span class="badge-success">até 50% mais econômico</span></td></tr>
+                    <tr><td><strong>Impacto ambiental</strong></td><td>Compactação do solo, maior uso químico</td><td>Baixo impacto, aplicação pontual e menor volume</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- seção de inovações futuras + chamada final -->
+    <section style="background: linear-gradient(120deg, #e4f2ea, #ffffff); border-radius: 48px; margin: 30px auto; width: calc(100% - 48px); max-width: 1240px;">
+        <div class="container" style="padding: 48px 24px;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 30px;">
+                <div style="flex:2">
+                    <h2 style="font-size: 1.9rem; font-weight: 700;">🚁 O Futuro já decolou: enxames de drones + IA</h2>
+                    <p style="margin: 20px 0; font-size: 1.05rem;">Pesquisas apontam que até 2028, fazendas inteligentes utilizarão frotas de drones colaborativos, fazendo diagnósticos em tempo real e até realizando plantio seletivo automático. A tecnologia conecta o pequeno produtor ao mercado global.</p>
+                    <div><i class="fas fa-check-circle" style="color: var(--verde-destaque);"></i> Disponível para agricultura familiar via cooperativas <br>
+                    <i class="fas fa-check-circle" style="color: var(--verde-destaque);"></i> Softwares open source para processamento de imagens aéreas</div>
+                </div>
+                <div style="flex:1; text-align: center; background: #fff8e7; border-radius: 32px; padding: 24px;">
+                    <i class="fas fa-satellite" style="font-size: 3rem; color: var(--laranja-tec);"></i>
+                    <p style="margin-top: 12px;"><strong>Conectividade rural</strong><br>5G e redes LoRa ampliam o controle remoto de drones em zonas remotas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <div class="footer-col">
+            <h3 style="color: #ecfdf5; font-weight: 700;"><i class="fas fa-drone"></i> TechCampo</h3>
+            <p>Difundindo tecnologia sustentável para o agro. Drones, sensoriamento e dados para um campo mais produtivo e verde.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Navegação</h4>
+            <ul style="list-style: none; margin-top: 12px;">
+                <li><a href="#aplicacoes" style="color: #bfdbc9; text-decoration: none;">Aplicações</a></li>
+                <li><a href="#beneficios" style="color: #bfdbc9; text-decoration: none;">Benefícios</a></li>
+                <li><a href="#" style="color: #bfdbc9; text-decoration: none;">Artigos técnicos</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contato rural</h4>
+            <p><i class="fas fa-envelope"></i> inovar@techcampo.agro</p>
+            <p><i class="fab fa-whatsapp"></i> +55 (62) 9 9999-8877</p>
+            <div class="social-icons" style="margin-top: 16px;">
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-youtube"></i>
+                <i class="fab fa-linkedin"></i>
+            </div>
+        </div>
+    </div>
+    <div class="container" style="text-align: center; margin-top: 48px; border-top: 1px solid #2c5542; padding-top: 24px; font-size: 0.8rem;">
+        <p>© 2025 TechCampo • Revolução dos drones nas áreas rurais • Agro inteligente e sustentável</p>
+    </div>
+</footer>
+
+</body>
+</html>
